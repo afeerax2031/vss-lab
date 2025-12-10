@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started - GirlsStyle</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .section { background: white; padding: 2rem; margin: 2rem 0; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .section h2 { color: #ff1493; border-bottom: 2px solid #ff1493; padding-bottom: 1rem; }
+        .step { margin: 1.5rem 0; padding: 1rem; background: #fff0f6; border-left: 4px solid #ff1493; }
+        .step h3 { margin: 0 0 0.5rem 0; }
+        code { background: #f5f5f5; padding: 0.2rem 0.5rem; border-radius: 3px; }
+        .button-group { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .btn { padding: 0.75rem 1.5rem; background: #ff1493; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn:hover { background: #d946ef; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">GirlsStyle</span>
+            </div>
+            <div class="nav-actions">
+                <a href="index.html" class="btn">Back to Shop</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="color: #ff1493; text-align: center;">Getting Started with GirlsStyle</h1>
+
+        <div class="section">
+            <h2>Welcome to GirlsStyle E-Commerce</h2>
+            <p>This is a modern, containerized e-commerce platform built with microservices architecture. Here's everything you need to know to get started.</p>
+        </div>
+
+        <div class="section">
+            <h2>First Steps</h2>
+            
+            <div class="step">
+                <h3>Step 1: Browse Products</h3>
+                <p>Start by exploring our collection of trendy girls' fashion items. You can filter by category to find exactly what you're looking for.</p>
+            </div>
+
+            <div class="step">
+                <h3>Step 2: Create an Account</h3>
+                <p>Sign up to save your information and track your orders. Click the "Login" button and select "Sign up".</p>
+                <p><strong>Demo Account:</strong> demo@example.com / password123</p>
+            </div>
+
+            <div class="step">
+                <h3>Step 3: Add Items to Cart</h3>
+                <p>Click "Add to Cart" on any product to add it to your shopping cart. You can adjust quantities or remove items anytime.</p>
+            </div>
+
+            <div class="step">
+                <h3>Step 4: Checkout</h3>
+                <p>Click the cart icon and review your items. Click "Checkout" to place your order.</p>
+            </div>
+
+            <div class="step">
+                <h3>Step 5: Track Orders</h3>
+                <p>Your orders will be processed immediately. Check the admin dashboard for order tracking.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Admin Dashboard</h2>
+            <p>Manage the entire platform from the admin dashboard:</p>
+            <ul>
+                <li>Add, edit, or delete products</li>
+                <li>Manage user accounts</li>
+                <li>View all shopping carts</li>
+                <li>Monitor orders and update status</li>
+                <li>View system statistics</li>
+            </ul>
+            <p><strong>Access:</strong> <a href="dashboard.html">Admin Dashboard</a></p>
+        </div>
+
+        <div class="section">
+            <h2>Key Features</h2>
+            <ul>
+                <li>Beautiful pink-themed responsive design</li>
+                <li>Product catalogue with filtering</li>
+                <li>User authentication with secure passwords</li>
+                <li>Shopping cart management</li>
+                <li>Order processing and tracking</li>
+                <li>Comprehensive admin panel</li>
+                <li>Data persistence with JSON storage</li>
+                <li>Containerized microservices architecture</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>API Reference</h2>
+            <p>The platform exposes RESTful APIs for integration:</p>
+            <ul>
+                <li><strong>Product Service:</strong> http://localhost:3001</li>
+                <li><strong>Auth Service:</strong> http://localhost:3002</li>
+                <li><strong>Cart Service:</strong> http://localhost:3003</li>
+                <li><strong>Order Service:</strong> http://localhost:3004</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Support & Documentation</h2>
+            <p>For detailed information:</p>
+            <ul>
+                <li><strong>Setup Guide:</strong> See SETUP.md</li>
+                <li><strong>API Documentation:</strong> See API_DOCUMENTATION.md</li>
+                <li><strong>Troubleshooting:</strong> See TROUBLESHOOTING.md</li>
+            </ul>
+        </div>
+
+        <div class="section" style="text-align: center;">
+            <h2>Ready to Start Shopping?</h2>
+            <div class="button-group" style="justify-content: center;">
+                <a href="index.html" class="btn">Browse Products</a>
+                <a href="dashboard.html" class="btn">Admin Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About GirlsStyle</h4>
+                <p>Your destination for trendy, affordable girls' fashion.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 GirlsStyle. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

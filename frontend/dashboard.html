@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GirlsStyle Admin Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">GirlsStyle</span>
+            </div>
+            <p class="tagline">Admin Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+                <span class="icon">🏠</span>
+                <span>Dashboard Home</span>
+            </button>
+            <button class="nav-item" data-tab="products" onclick="switchTab('products')">
+                <span class="icon">👗</span>
+                <span>Products</span>
+            </button>
+            <button class="nav-item" data-tab="users" onclick="switchTab('users')">
+                <span class="icon">👥</span>
+                <span>Users</span>
+            </button>
+            <button class="nav-item" data-tab="carts" onclick="switchTab('carts')">
+                <span class="icon">🛒</span>
+                <span>Carts</span>
+            </button>
+            <button class="nav-item" data-tab="orders" onclick="switchTab('orders')">
+                <span class="icon">📦</span>
+                <span>Orders</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="goToHome()">← Back to Store</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <h1 id="pageTitle">Dashboard Home</h1>
+            <div class="header-actions">
+                <span class="user-info">Admin Panel</span>
+                <button class="btn-refresh" onclick="refreshData()">🔄 Refresh</button>
+            </div>
+        </header>
+
+        <!-- Tab Content -->
+        <div class="content-wrapper">
+
+            <!-- Dashboard Home Tab -->
+            <section class="tab-content active" id="tab-home">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👗</div>
+                        <div class="stat-info">
+                            <h3 id="productCount">0</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 id="userCount">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🛒</div>
+                        <div class="stat-info">
+                            <h3 id="cartCount">0</h3>
+                            <p>Active Carts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <h3 id="orderCount">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="welcome-section">
+                    <h2>Welcome to GirlsStyle Admin Portal</h2>
+                    <p>Manage your e-commerce platform efficiently. Use the navigation menu to access different services.</p>
+                    <div class="quick-links">
+                        <button class="quick-link" onclick="switchTab('products')">Manage Products</button>
+                        <button class="quick-link" onclick="switchTab('users')">View Users</button>
+                        <button class="quick-link" onclick="switchTab('orders')">View Orders</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Tab -->
+            <section class="tab-content" id="tab-products">
+                <div class="tab-header">
+                    <h2>Product Management</h2>
+                    <button class="btn-primary" onclick="showAddProductForm()">+ Add New Product</button>
+                </div>
+
+                <div class="form-container" id="addProductForm" style="display: none;">
+                    <h3>Add New Product</h3>
+                    <form onsubmit="handleAddProduct(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" id="productName" placeholder="e.g., Summer Dress" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="productCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="dresses">Dresses</option>
+                                    <option value="tops">Tops</option>
+                                    <option value="bottoms">Bottoms</option>
+                                    <option value="accessories">Accessories</option>
+                                    <option value="footwear">Footwear</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Price ($)</label>
+                                <input type="number" id="productPrice" placeholder="29.99" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Rating (1-5)</label>
+                                <input type="number" id="productRating" min="1" max="5" value="5" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>Image URL</label>
+                                <input type="url" id="productImage" placeholder="https://example.com/image.jpg">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>Description</label>
+                                <textarea id="productDescription" placeholder="Product description..." rows="3"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Save Product</button>
+                            <button type="button" class="btn-secondary" onclick="cancelAddProduct()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="productSearch" placeholder="Search products..." onkeyup="filterProducts()">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Rating</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable">
+                            <tr><td colspan="6" style="text-align: center; padding: 2rem;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users Tab -->
+            <section class="tab-content" id="tab-users">
+                <div class="tab-header">
+                    <h2>User Management</h2>
+                    <button class="btn-primary" onclick="showAddUserForm()">+ Add New User</button>
+                </div>
+
+                <div class="form-container" id="addUserForm" style="display: none;">
+                    <h3>Add New User</h3>
+                    <form onsubmit="handleAddUser(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="userName" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="userEmail" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="userPassword" placeholder="••••••••" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="userPhone" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Create User</button>
+                            <button type="button" class="btn-secondary" onclick="cancelAddUser()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="userSearch" placeholder="Search users..." onkeyup="filterUsers()">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <tr><td colspan="6" style="text-align: center; padding: 2rem;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Carts Tab -->
+            <section class="tab-content" id="tab-carts">
+                <div class="tab-header">
+                    <h2>Shopping Carts</h2>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="cartSearch" placeholder="Search by user ID..." onkeyup="filterCarts()">
+                </div>
+
+                <div class="carts-grid" id="cartsGrid">
+                    <p style="grid-column: 1 / -1; text-align: center; padding: 2rem;">Loading carts...</p>
+                </div>
+            </section>
+
+            <!-- Orders Tab -->
+            <section class="tab-content" id="tab-orders">
+                <div class="tab-header">
+                    <h2>Order Management</h2>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="orderSearch" placeholder="Search by order ID..." onkeyup="filterOrders()">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>User ID</th>
+                                <th>Total</th>
+                                <th>Items</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <tr><td colspan="7" style="text-align: center; padding: 2rem;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <h3>Confirm Delete</h3>
+            <p>Are you sure you want to delete this item? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+                <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeAllModals()"></div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

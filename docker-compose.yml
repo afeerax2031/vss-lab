@@ -1,0 +1,125 @@
+version: '3.8'
+
+services:
+  # Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: girlsstyle-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - product-service
+      - auth-service
+      - cart-service
+      - order-service
+    networks:
+      - girlsstyle-network
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+
+  # Product Catalogue Service
+  product-service:
+    build:
+      context: ./product-service
+      dockerfile: Dockerfile
+    container_name: girlsstyle-product-service
+    ports:
+      - "3001:3001"
+    networks:
+      - girlsstyle-network
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    volumes:
+      - product-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/products"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Authentication Service
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: girlsstyle-auth-service
+    ports:
+      - "3002:3002"
+    networks:
+      - girlsstyle-network
+    environment:
+      - NODE_ENV=production
+      - PORT=3002
+      - JWT_SECRET=your-secret-key-change-in-production
+    volumes:
+      - auth-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/api/users"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Shopping Cart Service
+  cart-service:
+    build:
+      context: ./cart-service
+      dockerfile: Dockerfile
+    container_name: girlsstyle-cart-service
+    ports:
+      - "3003:3003"
+    networks:
+      - girlsstyle-network
+    environment:
+      - NODE_ENV=production
+      - PORT=3003
+    volumes:
+      - cart-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/api/carts"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Order Processing Service
+  order-service:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    container_name: girlsstyle-order-service
+    ports:
+      - "3004:3004"
+    networks:
+      - girlsstyle-network
+    environment:
+      - NODE_ENV=production
+      - PORT=3004
+    volumes:
+      - order-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3004/api/orders"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  girlsstyle-network:
+    driver: bridge
+
+volumes:
+  product-data:
+    driver: local
+  auth-data:
+    driver: local
+  cart-data:
+    driver: local
+  order-data:
+    driver: local
